@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* العنصر المميز للهوية: خيط ذهبي يشبه حبل التخرج (Graduation Cord) يفصل الأقسام */
+.cord-divider {
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #c9a24b 15%, #e4c875 50%, #c9a24b 85%, transparent);
+  position: relative;
+}
+.cord-divider::before,
+.cord-divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #c9a24b;
+  transform: translateY(-50%);
+}
+.cord-divider::before { left: 10%; }
+.cord-divider::after { right: 10%; }
+
+/* تركيز واضح على لوحة المفاتيح لأغراض إمكانية الوصول */
+:focus-visible {
+  outline: 2px solid #c9a24b;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
